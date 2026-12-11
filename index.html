@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkML: modo oscuro para Mercado Libre y Mercado Pago</title>
+<meta name="description" content="Extensión de Chrome que pone Mercado Libre y Mercado Pago en modo oscuro, con tono, banners y brillo de fotos a tu gusto.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1a1d">
+<link rel="canonical" href="https://mojezcg.github.io/darkml/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="DarkML: apaga el amarillo">
+<meta property="og:description" content="Mercado Libre y Mercado Pago en modo oscuro.">
+<meta property="og:url" content="https://mojezcg.github.io/darkml/">
+<meta property="og:image" content="https://mojezcg.github.io/darkml/img/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="img/icono.png" width="36" height="36" alt="">DarkML</a>
+  <nav aria-label="Principal">
+    <a href="#ajustes">Ajustes</a>
+    <a href="#paises">Países</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="capa dia">
+    <div class="texto">
+      <h1 class="titular">Apaga el amarillo</h1>
+      <div class="intro">
+        <p>DarkML es una extensión de Chrome que pone Mercado Libre y Mercado Pago en modo oscuro.</p>
+        <p class="estado">Muy pronto en Chrome Web Store</p>
+        <label class="pista" for="luna">Mueve la luna para comparar</label>
+      </div>
+    </div>
+    <img class="captura" src="img/dia.webp" width="1373" height="858" alt="Búsqueda de audífonos en Mercado Libre, antes y después de activar DarkML">
+  </div>
+  <div class="capa noche" aria-hidden="true" inert>
+    <div class="texto">
+      <p class="titular">Apaga el amarillo</p>
+      <div class="intro">
+        <p>DarkML es una extensión de Chrome que pone Mercado Libre y Mercado Pago en modo oscuro.</p>
+        <p class="estado">Muy pronto en Chrome Web Store</p>
+        <span class="pista">Mueve la luna para comparar</span>
+      </div>
+    </div>
+    <img class="captura" src="img/noche.webp" width="1373" height="858" alt="" fetchpriority="high">
+  </div>
+  <div class="linea" aria-hidden="true"></div>
+  <input class="luna" id="luna" type="range" min="0" max="100" step="1" value="46">
+</section>
+
+<section class="banda" id="ajustes">
+  <h2>Elige qué tan oscuro</h2>
+  <p class="bajada">Estos son los mismos ajustes de la extensión. Pruébalos con la tienda de ejemplo.</p>
+  <div class="prueba">
+    <form class="popup" id="popup" autocomplete="off">
+      <p class="popup-marca"><img src="img/icono.png" width="32" height="32" alt="">DarkML</p>
+      <fieldset>
+        <legend>Tema</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tema" value="oscuro" checked><span>Oscuro</span></label>
+          <label><input type="radio" name="tema" value="claro"><span>Claro</span></label>
+          <label><input type="radio" name="tema" value="sistema"><span>Sistema</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Tono del fondo</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tono" value="grafito" checked><span>Grafito</span></label>
+          <label><input type="radio" name="tono" value="negro"><span>Negro</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Banners de la portada</legend>
+        <div class="opciones">
+          <label><input type="radio" name="banners" value="normales" checked><span>Normales</span></label>
+          <label><input type="radio" name="banners" value="atenuados"><span>Atenuados</span></label>
+        </div>
+      </fieldset>
+      <div class="brillo">
+        <label for="fotos">Oscurecer fotos</label>
+        <output id="fotos-valor" for="fotos">12%</output>
+        <input id="fotos" name="fotos" type="range" min="0" max="40" step="2" value="12">
+      </div>
+      <p class="atajo">Atajo: <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd></p>
+    </form>
+
+    <div class="tienda" id="tienda" data-luz="oscuro" data-tono="grafito" data-banners="normales" role="img" aria-label="Tienda de ejemplo que cambia con los ajustes">
+      <div class="t-cabecera"><b>Tienda de ejemplo</b><span class="t-buscar">Buscar productos</span></div>
+      <svg class="t-banner" viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice">
+        <rect width="800" height="190" fill="#ff8a5c"/>
+        <circle cx="610" cy="150" r="130" fill="#ffd25e"/>
+        <path d="M0 190V128Q110 84 230 126T470 120T800 132V190Z" fill="#e2557a"/>
+        <path d="M0 190V160Q150 120 320 156T620 150T800 164V190Z" fill="#8d3b87"/>
+        <text x="400" y="78" text-anchor="middle" fill="#3b1237" font-size="32">Semana de ofertas</text>
+      </svg>
+      <div class="t-productos">
+        <div class="t-tarjeta"><svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#fff"/><path d="M58 24h4v54h-4z" fill="#30343c"/><path d="M44 18h32l14 30H30z" fill="#f0a63a"/><path d="M60 18h16l14 30H60z" fill="#d88922"/><rect x="40" y="78" width="40" height="7" rx="3.5" fill="#30343c"/></svg><p>Lámpara de mesa</p><b>$ 489</b><em>Envío gratis</em></div>
+        <div class="t-tarjeta"><svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#fff"/><path d="M76 40h10a14 14 0 0 1 0 28H76" fill="none" stroke="#1f7a6b" stroke-width="7"/><path d="M30 28h50v44a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" fill="#2f9e8b"/><path d="M62 28h18v44a12 12 0 0 1-12 12h-6z" fill="#1f7a6b"/><ellipse cx="55" cy="28" rx="25" ry="5" fill="#5a3522"/></svg><p>Taza de cerámica</p><b>$ 159</b><em>Envío gratis</em></div>
+        <div class="t-tarjeta"><svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#fff"/><path d="M28 62V52a32 32 0 0 1 64 0v10" fill="none" stroke="#3a3f9c" stroke-width="7"/><rect x="20" y="54" width="20" height="32" rx="9" fill="#5b62d6"/><rect x="80" y="54" width="20" height="32" rx="9" fill="#454bb5"/></svg><p>Audífonos</p><b>$ 899</b><em>Envío gratis</em></div>
+        <div class="t-tarjeta"><svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#fff"/><path d="M60 60C58 40 44 30 28 30c0 20 14 30 32 30zM60 54c0-20 12-34 32-38 2 22-12 36-32 38z" fill="#4c9a4a"/><path d="M60 54c0-20 12-34 32-38C84 34 74 46 60 54z" fill="#36793a"/><path d="M58 52h4v20h-4z" fill="#36793a"/><path d="M40 66h40l-5 22H45z" fill="#c8643f"/><path d="M62 66h18l-5 22H62z" fill="#a84e2d"/></svg><p>Planta con maceta</p><b>$ 245</b><em>Envío gratis</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda lectura">
+  <img src="img/producto.webp" width="1373" height="858" loading="lazy" alt="Página de un producto en Mercado Libre con el modo oscuro de DarkML">
+  <div>
+    <h2>De noche, todo se lee</h2>
+    <p>Precios, ofertas y botones siguen resaltando. Las fotos conservan sus colores, sin invertirse.</p>
+    <p>El modo oscuro se activa solo al abrir el sitio, y puedes volver al claro cuando quieras.</p>
+  </div>
+</section>
+
+<section class="paises" id="paises">
+  <div class="banda">
+    <h2>Mercado Libre en&nbsp;18&nbsp;países, Mercado Pago en&nbsp;7</h2>
+    <ul>
+      <li class=mp>Argentina</li>
+      <li>Bolivia</li>
+      <li class=mp>Brasil</li>
+      <li class=mp>Chile</li>
+      <li class=mp>Colombia</li>
+      <li>Costa Rica</li>
+      <li>Ecuador</li>
+      <li>El Salvador</li>
+      <li>Guatemala</li>
+      <li>Honduras</li>
+      <li class=mp>México</li>
+      <li>Nicaragua</li>
+      <li>Panamá</li>
+      <li>Paraguay</li>
+      <li class=mp>Perú</li>
+      <li>República Dominicana</li>
+      <li class=mp>Uruguay</li>
+      <li>Venezuela</li>
+    </ul>
+    <p class="clave">En los países con círculo también funciona en Mercado Pago.</p>
+  </div>
+</section>
+
+<section class="banda preguntas" id="preguntas">
+  <h2>Antes de instalarla</h2>
+  <dl>
+    <div><dt>¿Por qué pide leer y cambiar datos?</dt><dd>Es el aviso de Chrome para cualquier extensión que cambia una página. DarkML lo necesita para los colores y no funciona en otros sitios.</dd></div>
+    <div><dt>¿Ve mis tarjetas o mi saldo?</dt><dd>No lee saldos, tarjetas ni lo que escribes. Solo guarda tus ajustes de apariencia. <a href="https://mojezcg.github.io/darkml-privacidad/">Lee la política de privacidad</a>.</dd></div>
+    <div><dt>¿Cambia los pagos en otras tiendas?</dt><dd>No. Si una tienda usa el formulario de Mercado Pago, DarkML lo deja como está.</dd></div>
+    <div><dt>¿Es de Mercado Libre?</dt><dd>No. Es un proyecto independiente, sin afiliación ni respaldo de Mercado Libre o Mercado Pago.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="banda">
+    <p class="cierre">Muy pronto en Chrome Web Store</p>
+    <p>DarkML es un proyecto independiente. Las marcas y productos de las capturas pertenecen a sus dueños. <a href="https://mojezcg.github.io/darkml-privacidad/">Privacidad</a> <a href="https://github.com/MojeZcg/darkml/issues">Ayuda</a></p>
+  </div>
+</footer>
+<script src="pagina.js"></script>
+</body>
+</html>
